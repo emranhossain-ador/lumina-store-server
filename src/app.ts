@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import { CategoryController } from './modules/category/category.controller.js';
+import router from './routes/index.js';
+import globalErrorHandler from './middlewares/globalErrorHandler.js';
 
 const app = express();
 
@@ -9,7 +11,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-app.get('/category', CategoryController.getAllCategories)
+
 
 
 app.get('/', (req, res) => {
@@ -18,5 +20,10 @@ app.get('/', (req, res) => {
         message: 'Express TypeScript API is running',
     });
 });
+
+// Register all application routes
+app.use('/api/v1', router);
+// Global error handler
+app.use(globalErrorHandler);
 
 export default app;

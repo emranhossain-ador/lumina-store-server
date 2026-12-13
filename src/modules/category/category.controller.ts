@@ -1,16 +1,16 @@
-import { Request, Response } from "express"
+import { NextFunction, Request, Response } from "express"
+import { CategoryService } from "./category.service.js"
 
-const getAllCategories = (req: Request, res: Response) => {
-    const data = [
-        { id: 1, title: "pizza" },
-        { id: 2, title: "Burger" },
-        { id: 2, title: "Burger" },
-        { id: 2, title: "Burger" },
-    ]
-    res.json({
-        status: "success",
-        data
-    })
+const getAllCategories = (req: Request, res: Response, next: NextFunction) => {
+
+    try {
+        res.json({
+            status: "success",
+            data: CategoryService.getAllCategories()
+        })
+    } catch (error) {
+        next(error);
+    }
 }
 
 export const CategoryController = {
