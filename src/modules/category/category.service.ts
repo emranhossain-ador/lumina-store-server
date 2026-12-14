@@ -1,13 +1,30 @@
+import AppError from "../../errors/AppError.js";
+import { Category } from "./category.model.js"
+import { ICategory } from "./CategoryIn.js"
 
-const getAllCategories = () => {
-    return [
-        { id: 1, title: "pizza" },
-        { id: 2, title: "Burger" },
-        { id: 2, title: "Burger" },
-        { id: 2, title: "Burger" },
-    ]
+const getAllCategories = async () => {
+    const result = await Category.find();
+    return result;
+}
+
+const createCategory = async (payload: ICategory) => {
+
+    const existsCheck = await Category.findOne({
+        $or: [
+            { slug: payload.slug },
+            { name: payload.name }
+        ]
+    });
+
+    if (existsCheck) {
+        throw new AppError(409, `This category already exists!`)
+    }
+
+    const result = await Category.create(payload);
+    return result;
 }
 
 export const CategoryService = {
-    getAllCategories
+    getAllCategories,
+    createCategory
 }

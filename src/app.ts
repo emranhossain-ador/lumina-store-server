@@ -1,6 +1,5 @@
 import express from 'express';
 import cors from 'cors';
-import { CategoryController } from './modules/category/category.controller.js';
 import router from './routes/index.js';
 import globalErrorHandler from './middlewares/globalErrorHandler.js';
 
